@@ -40,6 +40,25 @@ button {
   touch-action: none;
 }
 
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-canvas canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.label-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* ——— Header ——— */
 
 .app-header {

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
@@ -63,9 +63,10 @@ interface MonumentProps {
   monument: PositionedMonument;
   era: EraId;
   showLabels: boolean;
+  labelPortal: RefObject<HTMLDivElement>;
 }
 
-export function Monument({ monument, era, showLabels }: MonumentProps) {
+export function Monument({ monument, era, showLabels, labelPortal }: MonumentProps) {
   const group = useRef<THREE.Group>(null);
   const visible = monument.eras.includes(era);
   const progress = useRef(visible ? 1 : 0);
@@ -101,6 +102,7 @@ export function Monument({ monument, era, showLabels }: MonumentProps) {
       </group>
       {monument.label !== false && (
         <Html
+          portal={labelPortal}
           position={[monument.labelDx ?? 0, labelY, monument.labelDz ?? 0]}
           center
           calculatePosition={calculateLabelPosition}

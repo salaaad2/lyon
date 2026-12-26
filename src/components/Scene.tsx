@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -101,24 +101,42 @@ interface SceneProps {
 }
 
 export function Scene({ era, view, viewNonce, showLabels }: SceneProps) {
+  const labelPortal = useRef<HTMLDivElement>(null!);
+  const [labelsReady, setLabelsReady] = useState(false);
+
+  useEffect(() => {
+    setLabelsReady(true);
+  }, []);
+
   return (
-    <Canvas
-      shadows="soft"
-      camera={{ position: CAMERA_VIEWS.overview.position, fov: 42, near: 0.5, far: 600 }}
-      dpr={[1, 1.8]}
-      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-      onCreated={({ gl }) => {
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.05;
-      }}
-      style={{ background: '#e5e8da' }}
-    >
-      <Atmosphere />
-      <CameraRig view={view} viewNonce={viewNonce} />
-      <Terrain />
-      {POSITIONED_MONUMENTS.map((m) => (
-        <Monument key={m.id} monument={m} era={era} showLabels={showLabels} />
-      ))}
-    </Canvas>
+    <div className="scene-canvas">
+      <div ref={labelPortal} className="label-portal" />
+      {labelsReady && (
+        <Canvas
+          shadows="soft"
+          camera={{ position: CAMERA_VIEWS.overview.position, fov: 42, near: 0.5, far: 600 }}
+          dpr={[1, 1.8]}
+          gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+          onCreated={({ gl }) => {
+            gl.toneMapping = THREE.ACESFilmicToneMapping;
+            gl.toneMappingExposure = 1.05;
+          }}
+          style={{ background: '#e5e8da' }}
+        >
+          <Atmosphere />
+          <CameraRig view={view} viewNonce={viewNonce} />
+          <Terrain />
+          {POSITIONED_MONUMENTS.map((m) => (
+            <Monument
+              key={m.id}
+              monument={m}
+              era={era}
+              showLabels={showLabels}
+              labelPortal={labelPortal}
+            />
+          ))}
+        </Canvas>
+      )}
+    </div>
   );
 }
