@@ -1,12 +1,12 @@
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   color: #18332f;
   background: #f4f1e8;
   --cream: #f4f1e8;
   --ink: #18332f;
   --gold: #c9a959;
-  --panel-bg: rgba(244, 241, 232, 0.93);
-  --panel-border: rgba(24, 51, 47, 0.25);
+  --panel-bg: rgba(250, 248, 240, 0.9);
+  --panel-border: rgba(24, 51, 47, 0.18);
 }
 
 * {
@@ -48,21 +48,26 @@ button {
   left: 20px;
   z-index: 5;
   pointer-events: none;
+  padding-left: 14px;
+  border-left: 2px solid var(--gold);
   text-shadow: 0 1px 0 rgba(244, 241, 232, 0.6);
 }
 
 .app-header h1 {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .app-header p {
-  margin: 2px 0 0;
-  font-size: 14px;
-  font-style: italic;
-  opacity: 0.85;
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
 }
 
 /* ——— Panneau narratif ——— */
@@ -76,24 +81,36 @@ button {
   max-width: calc(100vw - 40px);
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
-  border-radius: 10px;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 4px 18px rgba(24, 51, 47, 0.12);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(24, 51, 47, 0.14);
 }
 
 .narrative-toggle {
-  display: none;
+  display: block;
   width: 100%;
-  padding: 10px 14px;
+  padding: 11px 16px;
   background: none;
   border: none;
-  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
   cursor: pointer;
   text-align: left;
 }
 
+.narrative.open .narrative-toggle {
+  border-bottom-color: var(--panel-border);
+}
+
+.narrative:not(.open) .narrative-body {
+  display: none;
+}
+
 .narrative-body {
-  padding: 16px 18px;
+  padding: 18px 20px 20px;
   max-height: min(52vh, 480px);
   overflow-y: auto;
 }
@@ -108,7 +125,9 @@ button {
 
 .narrative-title {
   margin: 0;
-  font-size: 24px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 500;
   line-height: 1.15;
 }
 
@@ -157,19 +176,21 @@ button {
 }
 
 .view-controls button {
-  padding: 7px 14px;
+  padding: 8px 15px;
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
-  border-radius: 7px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(24, 51, 47, 0.08);
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  backdrop-filter: blur(6px);
-  transition: background 0.15s ease, color 0.15s ease;
+  backdrop-filter: blur(10px);
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .view-controls button:hover {
   border-color: var(--ink);
+  box-shadow: 0 4px 12px rgba(24, 51, 47, 0.14);
 }
 
 .view-controls button.active {
@@ -193,13 +214,22 @@ button {
 
 .timeline-play {
   width: 46px;
+  height: 46px;
+  flex-shrink: 0;
   border: 1px solid var(--panel-border);
-  border-radius: 10px;
+  border-radius: 50%;
   background: var(--ink);
   color: var(--cream);
   font-size: 15px;
   cursor: pointer;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(10px);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.timeline-play:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: scale(1.04);
 }
 
 .timeline-track {
@@ -207,10 +237,10 @@ button {
   gap: 8px;
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
-  border-radius: 12px;
-  padding: 8px;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 4px 18px rgba(24, 51, 47, 0.12);
+  border-radius: 16px;
+  padding: 7px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(24, 51, 47, 0.14);
   overflow-x: auto;
 }
 
@@ -224,11 +254,11 @@ button {
   padding: 8px 12px 10px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   text-align: left;
   overflow: hidden;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .timeline-era:hover {
@@ -238,7 +268,8 @@ button {
 .timeline-era.active {
   border-width: 1px;
   border-style: solid;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 3px 12px rgba(24, 51, 47, 0.1);
 }
 
 .timeline-era-index {
@@ -286,15 +317,16 @@ button {
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 650;
   letter-spacing: 0.02em;
   color: var(--ink);
-  background: rgba(244, 241, 232, 0.88);
-  border: 1px solid rgba(24, 51, 47, 0.35);
-  border-radius: 5px;
-  padding: 3px 8px;
-  box-shadow: 0 1px 4px rgba(24, 51, 47, 0.18);
+  background: rgba(255, 253, 245, 0.92);
+  border: 1px solid rgba(24, 51, 47, 0.22);
+  border-radius: 999px;
+  padding: 4px 9px;
+  box-shadow: 0 2px 8px rgba(24, 51, 47, 0.14);
+  backdrop-filter: blur(4px);
   transition: opacity 0.35s ease;
 }
 
@@ -455,7 +487,11 @@ button {
   }
 
   .monument-label {
-    font-size: 11px;
-    padding: 2px 6px;
+    max-width: 112px;
+    font-size: 10px;
+    line-height: 1.25;
+    padding: 3px 7px;
+    text-align: center;
+    white-space: normal;
   }
 }

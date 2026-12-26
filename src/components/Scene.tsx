@@ -67,12 +67,13 @@ function Atmosphere() {
 
   return (
     <>
-      <hemisphereLight args={['#fdf6e3', '#8a7f5c', 0.75]} />
-      <ambientLight intensity={0.35} />
+      <color attach="background" args={['#e5e8da']} />
+      <hemisphereLight args={['#fff8e8', '#65745d', 1.05]} />
+      <ambientLight intensity={0.24} />
       <directionalLight
-        position={[60, 90, 40]}
-        intensity={1.5}
-        color="#fff2d8"
+        position={[-45, 85, 35]}
+        intensity={2.1}
+        color="#fff0d4"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -82,9 +83,12 @@ function Atmosphere() {
         shadow-camera-bottom={-90}
         shadow-camera-near={10}
         shadow-camera-far={260}
-        shadow-bias={-0.0004}
+        shadow-bias={-0.00025}
+        shadow-normalBias={0.035}
+        shadow-radius={4}
       />
-      {!isMobile && <fog attach="fog" args={['#efe9d8', 190, 340]} />}
+      <directionalLight position={[55, 35, -45]} intensity={0.42} color="#c5ddd8" />
+      {!isMobile && <fog attach="fog" args={['#e5e8da', 220, 420]} />}
     </>
   );
 }
@@ -99,11 +103,15 @@ interface SceneProps {
 export function Scene({ era, view, viewNonce, showLabels }: SceneProps) {
   return (
     <Canvas
-      shadows
+      shadows="soft"
       camera={{ position: CAMERA_VIEWS.overview.position, fov: 42, near: 0.5, far: 600 }}
-      dpr={[1, 2]}
-      gl={{ antialias: true }}
-      style={{ background: 'linear-gradient(#f4f1e8, #e7dfc9)' }}
+      dpr={[1, 1.8]}
+      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+      onCreated={({ gl }) => {
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.05;
+      }}
+      style={{ background: '#e5e8da' }}
     >
       <Atmosphere />
       <CameraRig view={view} viewNonce={viewNonce} />
