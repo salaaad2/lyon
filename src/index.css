@@ -2,6 +2,11 @@
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   color: #18332f;
   background: #f4f1e8;
+  --cream: #f4f1e8;
+  --ink: #18332f;
+  --gold: #c9a959;
+  --panel-bg: rgba(244, 241, 232, 0.93);
+  --panel-border: rgba(24, 51, 47, 0.25);
 }
 
 * {
@@ -10,4 +15,447 @@
 
 body {
   margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.scene-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-wrap canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* ——— Header ——— */
+
+.app-header {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 5;
+  pointer-events: none;
+  text-shadow: 0 1px 0 rgba(244, 241, 232, 0.6);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.app-header p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* ——— Panneau narratif ——— */
+
+.narrative {
+  position: absolute;
+  top: 84px;
+  left: 20px;
+  z-index: 6;
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 18px rgba(24, 51, 47, 0.12);
+}
+
+.narrative-toggle {
+  display: none;
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.narrative-body {
+  padding: 16px 18px;
+  max-height: min(52vh, 480px);
+  overflow-y: auto;
+}
+
+.narrative-period {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.narrative-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.narrative-tagline {
+  margin: 4px 0 12px;
+  font-style: italic;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.narrative-text {
+  font-size: 14px;
+  line-height: 1.55;
+  animation: narrative-fade 0.5s ease;
+}
+
+.narrative-text p {
+  margin: 0 0 10px;
+}
+
+.narrative-text p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes narrative-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ——— Contrôles de vue ——— */
+
+.view-controls {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.view-controls button {
+  padding: 7px 14px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.view-controls button:hover {
+  border-color: var(--ink);
+}
+
+.view-controls button.active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+/* ——— Timeline des époques ——— */
+
+.timeline {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+}
+
+.timeline-play {
+  width: 46px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 15px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.timeline-track {
+  display: flex;
+  gap: 8px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 8px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 18px rgba(24, 51, 47, 0.12);
+  overflow-x: auto;
+}
+
+.timeline-era {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 128px;
+  padding: 8px 12px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: background 0.15s ease;
+}
+
+.timeline-era:hover {
+  background: rgba(24, 51, 47, 0.06);
+}
+
+.timeline-era.active {
+  border-width: 1px;
+  border-style: solid;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.timeline-era-index {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.timeline-era-name {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.timeline-era-period {
+  font-size: 11px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.timeline-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: left;
+  animation-name: timeline-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes timeline-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ——— Étiquettes des monuments ——— */
+
+.monument-label {
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: rgba(244, 241, 232, 0.88);
+  border: 1px solid rgba(24, 51, 47, 0.35);
+  border-radius: 5px;
+  padding: 3px 8px;
+  box-shadow: 0 1px 4px rgba(24, 51, 47, 0.18);
+  transition: opacity 0.35s ease;
+}
+
+/* ——— Guide ——— */
+
+.guide-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 51, 47, 0.45);
+  backdrop-filter: blur(3px);
+  padding: 20px;
+}
+
+.guide-modal {
+  width: 520px;
+  max-width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--cream);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 26px 28px;
+  box-shadow: 0 12px 40px rgba(24, 51, 47, 0.3);
+}
+
+.guide-modal h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.guide-intro {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.guide-list {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.guide-list li {
+  margin-bottom: 8px;
+}
+
+.guide-close {
+  width: 100%;
+  padding: 11px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ——— Mobile ——— */
+
+@media (max-width: 767px) {
+  .app-header {
+    top: 12px;
+    left: 14px;
+  }
+
+  .app-header h1 {
+    font-size: 22px;
+  }
+
+  .app-header p {
+    font-size: 12px;
+  }
+
+  .view-controls {
+    top: 12px;
+    right: 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 55vw;
+    gap: 5px;
+  }
+
+  .view-controls button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .narrative {
+    top: auto;
+    bottom: 96px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  .narrative-toggle {
+    display: block;
+  }
+
+  .narrative-body {
+    display: none;
+    max-height: 34vh;
+    padding: 4px 16px 14px;
+  }
+
+  .narrative.open .narrative-body {
+    display: block;
+  }
+
+  .narrative-title {
+    font-size: 20px;
+  }
+
+  .timeline {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    max-width: none;
+    gap: 8px;
+  }
+
+  .timeline-play {
+    width: 42px;
+    flex-shrink: 0;
+  }
+
+  .timeline-track {
+    flex: 1;
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .timeline-era {
+    min-width: 0;
+    flex: 1;
+    padding: 6px 8px 8px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .timeline-era-period {
+    display: none;
+  }
+
+  .timeline-era-name {
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .monument-label {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
 }
