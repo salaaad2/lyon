@@ -69,9 +69,15 @@ export function Monument({ monument, era, showLabels }: MonumentProps) {
       <group ref={group}>
         <MonumentBody kind={monument.kind} color={monument.color} />
       </group>
-      {showLabels && labelShown && (
+      {showLabels && (
         <Html position={[0, labelY, 0]} center zIndexRange={[20, 0]}>
-          <div className="monument-label">{monument.name}</div>
+          <div
+            className="monument-label"
+            style={{ opacity: labelShown ? 1 : 0 }}
+            aria-hidden={!labelShown}
+          >
+            {monument.name}
+          </div>
         </Html>
       )}
     </group>
