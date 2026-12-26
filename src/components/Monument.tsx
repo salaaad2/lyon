@@ -62,24 +62,25 @@ export function Monument({ monument, era, showLabels }: MonumentProps) {
     0.6;
 
   return (
-    <group
-      position={monument.position}
-      rotation={[0, monument.rotationY ?? 0, 0]}
-    >
-      <group ref={group}>
-        <MonumentBody kind={monument.kind} color={monument.color} />
+    <group position={monument.position}>
+      <group rotation={[0, monument.rotationY ?? 0, 0]}>
+        <group ref={group}>
+          <MonumentBody kind={monument.kind} color={monument.color} />
+        </group>
       </group>
-      {showLabels && (
-        <Html position={[0, labelY, 0]} center zIndexRange={[20, 0]}>
-          <div
-            className="monument-label"
-            style={{ opacity: labelShown ? 1 : 0 }}
-            aria-hidden={!labelShown}
-          >
-            {monument.name}
-          </div>
-        </Html>
-      )}
+      <Html
+        position={[monument.labelDx ?? 0, labelY, monument.labelDz ?? 0]}
+        center
+        zIndexRange={[20, 0]}
+      >
+        <div
+          className="monument-label"
+          style={{ opacity: labelShown && showLabels ? 1 : 0 }}
+          aria-hidden={!labelShown || !showLabels}
+        >
+          {monument.name}
+        </div>
+      </Html>
     </group>
   );
 }

@@ -34,6 +34,8 @@ export interface MonumentDef {
   scale?: number;
   color: string;
   labelOffset?: number;
+  labelDx?: number;
+  labelDz?: number;
 }
 
 function def(m: MonumentDef): MonumentDef {
@@ -63,6 +65,8 @@ export const MONUMENTS: MonumentDef[] = [
     rotationY: -0.8,
     scale: 0.7,
     color: '#cfc09a',
+    labelDx: -3.5,
+    labelDz: -1,
   }),
   def({
     id: 'temple-romain',
@@ -73,6 +77,8 @@ export const MONUMENTS: MonumentDef[] = [
     z: -10,
     rotationY: 0.3,
     color: '#e0d3af',
+    labelDx: -1,
+    labelDz: -3.5,
   }),
   def({
     id: 'forum',
@@ -84,6 +90,8 @@ export const MONUMENTS: MonumentDef[] = [
     rotationY: 0.2,
     scale: 1.1,
     color: '#d5c49c',
+    labelDx: 3.5,
+    labelDz: -1,
   }),
   def({
     id: 'aqueduc',
@@ -119,6 +127,7 @@ export const MONUMENTS: MonumentDef[] = [
     rotationY: 0.15,
     scale: 1.05,
     color: '#b9a888',
+    labelDx: -3,
   }),
   def({
     id: 'hotel-de-ville',
@@ -130,6 +139,8 @@ export const MONUMENTS: MonumentDef[] = [
     rotationY: -0.1,
     scale: 1.2,
     color: '#c2ab84',
+    labelDx: 2.5,
+    labelDz: 2.5,
   }),
   def({
     id: 'gadagne',
@@ -151,6 +162,8 @@ export const MONUMENTS: MonumentDef[] = [
     z: -2,
     rotationY: 0.05,
     color: '#c8b28c',
+    labelDx: 3.5,
+    labelDz: -2.5,
   }),
   def({
     id: 'imprimerie',
@@ -176,6 +189,7 @@ export const MONUMENTS: MonumentDef[] = [
     scale: 1.25,
     color: '#d9d2c0',
     labelOffset: 4,
+    labelDx: -3,
   }),
   def({
     id: 'tour-metallique',
@@ -187,6 +201,7 @@ export const MONUMENTS: MonumentDef[] = [
     scale: 1.1,
     color: '#8a8578',
     labelOffset: 5,
+    labelDx: 3,
   }),
   def({
     id: 'opera',
@@ -198,6 +213,8 @@ export const MONUMENTS: MonumentDef[] = [
     rotationY: -0.08,
     scale: 1.05,
     color: '#c6b18d',
+    labelDx: -3,
+    labelDz: -1.5,
   }),
   def({
     id: 'perrache',
@@ -219,6 +236,8 @@ export const MONUMENTS: MonumentDef[] = [
     z: -1,
     rotationY: -0.95,
     color: '#7d6a4f',
+    labelDx: -3.5,
+    labelDz: 1.5,
   }),
   def({
     id: 'pont-lafayette',
