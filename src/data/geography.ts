@@ -10,8 +10,8 @@ export interface Hill {
 }
 
 export const HILLS: Hill[] = [
-  { name: 'Fourvière', center: [-30, -2], height: 9, radius: 15, color: '#7a8b5c' },
-  { name: 'Croix-Rousse', center: [-8, -32], height: 7, radius: 17, color: '#85966a' },
+  { name: 'Fourvière', center: [-30, -2], height: 9, radius: 13, color: '#7a8b5c' },
+  { name: 'Croix-Rousse', center: [-2, -32], height: 7, radius: 13, color: '#85966a' },
 ];
 
 export function groundHeightAt(x: number, z: number): number {
@@ -38,8 +38,8 @@ export interface River {
 export const RIVERS: River[] = [
   {
     name: 'Saône',
-    width: 3.2,
-    color: '#5b8ba8',
+    width: 4.4,
+    color: '#3f8391',
     points: [
       [-14, -52],
       [-13, -40],
@@ -50,12 +50,13 @@ export const RIVERS: River[] = [
       [-9, 20],
       [-5, 32],
       [0, 42],
+      [1, 50],
     ],
   },
   {
     name: 'Rhône',
-    width: 4.4,
-    color: '#4a7d99',
+    width: 6.2,
+    color: '#2f6f82',
     points: [
       [26, -52],
       [22, -40],
@@ -80,13 +81,13 @@ export interface District {
 }
 
 export const DISTRICTS: District[] = [
-  { name: 'Vieux Lyon', center: [-19, 4], size: [7, 22], color: '#cbb289' },
-  { name: 'Presqu’île', center: [0, -2], size: [14, 44], color: '#d4c49a' },
-  { name: 'Croix-Rousse', center: [-8, -30], size: [16, 12], color: '#c2b48c' },
-  { name: 'Part-Dieu', center: [30, -10], size: [16, 18], color: '#c9b48f' },
-  { name: 'Brotteaux', center: [26, -30], size: [12, 12], color: '#cdbd97' },
-  { name: 'Confluence', center: [1, 46], size: [12, 12], color: '#c4b58e' },
-  { name: 'Guillotière', center: [18, 22], size: [12, 14], color: '#d0bd93' },
+  { name: 'Vieux Lyon', center: [-19, 4], size: [7, 22], color: '#c7b18d' },
+  { name: 'Presqu’île', center: [0, -2], size: [14, 44], color: '#d2c29c' },
+  { name: 'Croix-Rousse', center: [-2, -30], size: [12, 12], color: '#a8b98a' },
+  { name: 'Part-Dieu', center: [30, -10], size: [16, 18], color: '#c2b49a' },
+  { name: 'Brotteaux', center: [26, -30], size: [12, 12], color: '#b7c39a' },
+  { name: 'Confluence', center: [1, 46], size: [12, 12], color: '#b7c7b0' },
+  { name: 'Guillotière', center: [18, 22], size: [12, 14], color: '#d0ba95' },
 ];
 
 export const MAP_SIZE = { width: 130, depth: 150 };
