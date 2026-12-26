@@ -10,13 +10,18 @@ import {
 const SEGMENTS = 180;
 
 const vertexShader = `
+  uniform float uTime;
+
   varying vec2 vUv;
   varying vec3 vWorldPosition;
   varying vec3 vWorldNormal;
 
   void main() {
     vUv = uv;
-    vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+    float surfaceWave = sin(uv.y * 15.0 - uTime * 0.85 + uv.x * 7.0) * 0.018;
+    surfaceWave += sin(uv.y * 38.0 + uTime * 0.55 + uv.x * 13.0) * 0.009;
+    vec3 displaced = position + normal * surfaceWave;
+    vec4 worldPosition = modelMatrix * vec4(displaced, 1.0);
     vWorldPosition = worldPosition.xyz;
     vWorldNormal = normalize(mat3(modelMatrix) * normal);
     gl_Position = projectionMatrix * viewMatrix * worldPosition;
@@ -71,17 +76,21 @@ function buildRibbon(
   curve: THREE.CatmullRomCurve3,
   width: number,
   lift: number,
+  phase: number,
 ): THREE.BufferGeometry {
   const positions: number[] = [];
   const uvs: number[] = [];
   const indices: number[] = [];
-  const halfWidth = width / 2;
 
   for (let i = 0; i <= SEGMENTS; i += 1) {
     const t = i / SEGMENTS;
     const point = curve.getPointAt(t);
     const tangent = curve.getTangentAt(t).normalize();
     const side = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
+    const widthAt = width * (
+      1 + Math.sin(t * 19 + phase) * 0.1 + Math.sin(t * 47 + phase * 1.7) * 0.04
+    );
+    const halfWidth = widthAt / 2;
 
     for (const sign of [-1, 1]) {
       const x = point.x + side.x * halfWidth * sign;
@@ -111,17 +120,18 @@ interface RiverProps {
 
 export function River({ river, lift = 0 }: RiverProps) {
   const curve = useMemo(() => makeCurve(river.points), [river.points]);
+  const phase = river.points[0][0] * 0.17 + river.points[0][1] * 0.07;
   const outerBank = useMemo(
-    () => buildRibbon(curve, river.width + 3.6, 0.07 + lift),
-    [curve, river.width, lift],
+    () => buildRibbon(curve, river.width + 3.6, 0.07 + lift, phase),
+    [curve, river.width, lift, phase],
   );
   const innerBank = useMemo(
-    () => buildRibbon(curve, river.width + 1.5, 0.13 + lift),
-    [curve, river.width, lift],
+    () => buildRibbon(curve, river.width + 1.5, 0.13 + lift, phase),
+    [curve, river.width, lift, phase],
   );
   const water = useMemo(
-    () => buildRibbon(curve, river.width, 0.24 + lift),
-    [curve, river.width, lift],
+    () => buildRibbon(curve, river.width, 0.24 + lift, phase),
+    [curve, river.width, lift, phase],
   );
 
   const waterMaterial = useMemo(() => {

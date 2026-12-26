@@ -6,6 +6,30 @@ import type { EraId } from '../data/eras';
 import type { MonumentKind, PositionedMonument } from '../data/monuments';
 import { MonumentBody } from './monumentShapes';
 
+function calculateLabelPosition(
+  element: THREE.Object3D,
+  camera: THREE.Camera,
+  size: { width: number; height: number },
+): number[] {
+  const projected = new THREE.Vector3()
+    .setFromMatrixPosition(element.matrixWorld)
+    .project(camera);
+
+  if (projected.z < -1 || projected.z > 1) return [-1000, -1000];
+
+  const x = (projected.x + 1) * (size.width / 2);
+  const y = (1 - projected.y) * (size.height / 2);
+  const mobile = size.width < 768;
+  const marginX = mobile ? 84 : 110;
+  const marginTop = 28;
+  const marginBottom = mobile ? 110 : 64;
+
+  return [
+    THREE.MathUtils.clamp(x, marginX, size.width - marginX),
+    THREE.MathUtils.clamp(y, marginTop, size.height - marginBottom),
+  ];
+}
+
 const LABEL_HEIGHT: Record<MonumentKind, number> = {
   theater: 2.8,
   temple: 3.6,
@@ -71,7 +95,9 @@ export function Monument({ monument, era, showLabels }: MonumentProps) {
       <Html
         position={[monument.labelDx ?? 0, labelY, monument.labelDz ?? 0]}
         center
-        zIndexRange={[20, 0]}
+        calculatePosition={calculateLabelPosition}
+        pointerEvents="none"
+        zIndexRange={[5, 0]}
       >
         <div
           className="monument-label"

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { DISTRICTS, MAP_SIZE, RIVERS, groundHeightAt } from '../data/geography';
 import { River } from './River';
@@ -10,6 +10,31 @@ const HILL_COLOR = new THREE.Color('#718363');
 function smoothstep(edge0: number, edge1: number, value: number): number {
   const t = Math.min(1, Math.max(0, (value - edge0) / (edge1 - edge0)));
   return t * t * (3 - 2 * t);
+}
+
+function buildGroundTexture(): THREE.DataTexture {
+  const size = 128;
+  const data = new Uint8Array(size * size * 4);
+  let seed = 19;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+
+  for (let i = 0; i < size * size; i += 1) {
+    const value = Math.floor(190 + random() * 65);
+    data[i * 4] = value;
+    data[i * 4 + 1] = value;
+    data[i * 4 + 2] = value;
+    data[i * 4 + 3] = 255;
+  }
+
+  const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(18, 18);
+  texture.needsUpdate = true;
+  return texture;
 }
 
 function buildGroundGeometry(): THREE.BufferGeometry {
@@ -52,11 +77,25 @@ function buildGroundGeometry(): THREE.BufferGeometry {
 
 export function Terrain() {
   const ground = useMemo(buildGroundGeometry, []);
+  const groundTexture = useMemo(buildGroundTexture, []);
+
+  useEffect(() => {
+    return () => {
+      ground.dispose();
+      groundTexture.dispose();
+    };
+  }, [ground, groundTexture]);
 
   return (
     <group>
       <mesh geometry={ground} receiveShadow>
-        <meshStandardMaterial vertexColors roughness={0.96} metalness={0.02} />
+        <meshStandardMaterial
+          vertexColors
+          roughness={0.93}
+          metalness={0.02}
+          bumpMap={groundTexture}
+          bumpScale={0.14}
+        />
       </mesh>
       <Vegetation />
       {RIVERS.map((river, index) => (

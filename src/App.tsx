@@ -19,7 +19,7 @@ function App() {
   const [viewNonce, setViewNonce] = useState(0);
   const [showLabels, setShowLabels] = useState(true);
   const [guideOpen, setGuideOpen] = useState(false);
-  const [panelOpen, setPanelOpen] = useState(() => window.innerWidth >= 768);
+  const [panelOpen, setPanelOpen] = useState(false);
 
   useEffect(() => {
     if (!playing) return;
