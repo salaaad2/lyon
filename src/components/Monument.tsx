@@ -50,6 +50,13 @@ const LABEL_HEIGHT: Record<MonumentKind, number> = {
   museum: 4.6,
   congress: 4.2,
   stadium: 2.4,
+  amphitheater: 3.0,
+  church: 4.0,
+  market: 2.8,
+  warehouse: 2.5,
+  townhouse: 3.6,
+  factory: 3.2,
+  villa: 2.8,
 };
 
 interface MonumentProps {
@@ -92,21 +99,23 @@ export function Monument({ monument, era, showLabels }: MonumentProps) {
           <MonumentBody kind={monument.kind} color={monument.color} />
         </group>
       </group>
-      <Html
-        position={[monument.labelDx ?? 0, labelY, monument.labelDz ?? 0]}
-        center
-        calculatePosition={calculateLabelPosition}
-        pointerEvents="none"
-        zIndexRange={[5, 0]}
-      >
-        <div
-          className="monument-label"
-          style={{ opacity: labelShown && showLabels ? 1 : 0 }}
-          aria-hidden={!labelShown || !showLabels}
+      {monument.label !== false && (
+        <Html
+          position={[monument.labelDx ?? 0, labelY, monument.labelDz ?? 0]}
+          center
+          calculatePosition={calculateLabelPosition}
+          pointerEvents="none"
+          zIndexRange={[5, 0]}
         >
-          {monument.name}
-        </div>
-      </Html>
+          <div
+            className="monument-label"
+            style={{ opacity: labelShown && showLabels ? 1 : 0 }}
+            aria-hidden={!labelShown || !showLabels}
+          >
+            {monument.name}
+          </div>
+        </Html>
+      )}
     </group>
   );
 }

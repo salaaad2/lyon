@@ -599,6 +599,202 @@ function Stadium({ color }: { color: string }) {
   );
 }
 
+function Amphitheater({ color }: { color: string }) {
+  const tiers = [
+    { radius: 2.4, inner: 1.95, height: 1.2 },
+    { radius: 1.95, inner: 1.5, height: 0.85 },
+    { radius: 1.5, inner: 1.1, height: 0.5 },
+  ];
+  return (
+    <group scale={[1, 1, 0.68]}>
+      {tiers.map((tier, index) => (
+        <group key={index}>
+          <mesh position={[0, tier.height / 2, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[tier.radius, tier.radius, tier.height, 32, 1, true]} />
+            <Stone color={color} side={2} />
+          </mesh>
+          <mesh position={[0, tier.height, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+            <ringGeometry args={[tier.inner, tier.radius, 32]} />
+            <Stone color={color} side={2} />
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[0, 0.08, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[1.1, 32]} />
+        <Stone color="#b9a77f" side={2} />
+      </mesh>
+    </group>
+  );
+}
+
+function Church({ color }: { color: string }) {
+  return (
+    <group>
+      <mesh position={[0, 0.6, 0.25]} castShadow receiveShadow>
+        <boxGeometry args={[1.3, 1.2, 2.8]} />
+        <Stone color={color} />
+      </mesh>
+      <mesh position={[0, 1.45, 0.25]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 1.8]} castShadow>
+        <coneGeometry args={[0.95, 0.65, 4]} />
+        <Stone color="#80715d" />
+      </mesh>
+      <mesh position={[0, 1.2, -1.35]} castShadow>
+        <boxGeometry args={[0.58, 2.4, 0.58]} />
+        <Stone color={color} />
+      </mesh>
+      <mesh position={[0, 2.85, -1.35]} rotation={[0, Math.PI / 4, 0]} castShadow>
+        <coneGeometry args={[0.46, 1.1, 4]} />
+        <Stone color="#80715d" />
+      </mesh>
+      <mesh position={[0, 3.55, -1.35]} castShadow>
+        <cylinderGeometry args={[0.025, 0.025, 0.45, 6]} />
+        <Stone color="#6b5d45" />
+      </mesh>
+    </group>
+  );
+}
+
+function Market({ color }: { color: string }) {
+  return (
+    <group>
+      <mesh position={[0, 0.08, 0]} receiveShadow>
+        <boxGeometry args={[3.8, 0.16, 2.2]} />
+        <Stone color="#b9a77f" />
+      </mesh>
+      {[-1.5, -0.75, 0, 0.75, 1.5].map((x, index) => (
+        <mesh key={index} position={[x, 0.75, 0.75]} castShadow>
+          <cylinderGeometry args={[0.07, 0.09, 1.3, 8]} />
+          <Stone color={color} />
+        </mesh>
+      ))}
+      {[-1.5, -0.75, 0, 0.75, 1.5].map((x, index) => (
+        <mesh key={`rear-${index}`} position={[x, 0.75, -0.75]} castShadow>
+          <cylinderGeometry args={[0.07, 0.09, 1.3, 8]} />
+          <Stone color={color} />
+        </mesh>
+      ))}
+      <mesh position={[0, 1.65, 0]} rotation={[0, Math.PI / 4, 0]} scale={[2.2, 1, 1.25]} castShadow>
+        <coneGeometry args={[1.1, 0.65, 4]} />
+        <meshStandardMaterial color="#7f8f8d" roughness={0.45} metalness={0.45} />
+      </mesh>
+      {[-1.1, 0, 1.1].map((x, index) => (
+        <mesh key={`stall-${index}`} position={[x, 0.38, 0]} castShadow>
+          <boxGeometry args={[0.75, 0.55, 0.8]} />
+          <Stone color="#a88c64" />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function Warehouse({ color }: { color: string }) {
+  return (
+    <group>
+      <mesh position={[0, 0.55, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.6, 1.1, 1.5]} />
+        <Stone color={color} />
+      </mesh>
+      {[-1.2, 0, 1.2].map((x, index) => (
+        <mesh key={index} position={[x, 1.22, 0]} rotation={[0, 0, 0.22]} castShadow>
+          <boxGeometry args={[1.0, 0.28, 1.65]} />
+          <Stone color="#80715d" />
+        </mesh>
+      ))}
+      {[-1.1, 0, 1.1].map((x, index) => (
+        <mesh key={`door-${index}`} position={[x, 0.42, 0.77]}>
+          <boxGeometry args={[0.65, 0.75, 0.05]} />
+          <meshStandardMaterial color="#4d4638" roughness={0.9} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function Townhouse({ color }: { color: string }) {
+  return (
+    <group>
+      <mesh position={[-0.25, 0.9, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.2, 1.8, 1.5]} />
+        <Stone color={color} />
+      </mesh>
+      <mesh position={[0.75, 0.6, 0.35]} castShadow>
+        <boxGeometry args={[0.85, 1.2, 1.8]} />
+        <Stone color={color} />
+      </mesh>
+      <mesh position={[-0.25, 2.0, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+        <coneGeometry args={[0.95, 0.5, 4]} />
+        <Stone color="#80715d" />
+      </mesh>
+      <mesh position={[-0.75, 1.0, 0.65]} castShadow>
+        <cylinderGeometry args={[0.2, 0.24, 2.0, 8]} />
+        <Stone color={color} />
+      </mesh>
+      <mesh position={[-0.75, 2.25, 0.65]} castShadow>
+        <coneGeometry args={[0.32, 0.65, 8]} />
+        <Stone color="#80715d" />
+      </mesh>
+      <mesh position={[0.35, 0.35, -0.85]} castShadow>
+        <boxGeometry args={[2.0, 0.7, 0.18]} />
+        <Stone color="#a88c64" />
+      </mesh>
+    </group>
+  );
+}
+
+function Factory({ color }: { color: string }) {
+  return (
+    <group>
+      <mesh position={[0, 0.55, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.4, 1.1, 1.6]} />
+        <Stone color={color} />
+      </mesh>
+      {[-1.25, -0.42, 0.42, 1.25].map((x, index) => (
+        <mesh key={index} position={[x, 1.25, 0]} rotation={[0, 0, 0.32]} castShadow>
+          <boxGeometry args={[0.85, 0.32, 1.7]} />
+          <Stone color="#80715d" />
+        </mesh>
+      ))}
+      <mesh position={[1.35, 1.65, -0.45]} castShadow>
+        <cylinderGeometry args={[0.14, 0.2, 2.3, 8]} />
+        <Stone color="#8b7157" />
+      </mesh>
+      {[-1.1, 0, 1.1].map((x, index) => (
+        <mesh key={`window-${index}`} position={[x, 0.65, 0.82]}>
+          <boxGeometry args={[0.65, 0.38, 0.05]} />
+          <meshStandardMaterial color="#3d4a46" roughness={0.35} metalness={0.25} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function Villa({ color }: { color: string }) {
+  return (
+    <group>
+      <mesh position={[-0.35, 0.5, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.8, 1.0, 1.4]} />
+        <Stone color={color} />
+      </mesh>
+      <mesh position={[1.0, 0.35, 0.25]} castShadow>
+        <boxGeometry args={[1.0, 0.7, 1.0]} />
+        <Stone color={color} />
+      </mesh>
+      <mesh position={[-0.35, 1.2, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+        <coneGeometry args={[1.35, 0.5, 4]} />
+        <Stone color="#80715d" />
+      </mesh>
+      <mesh position={[1.0, 0.85, 0.25]} rotation={[0, Math.PI / 4, 0]} castShadow>
+        <coneGeometry args={[0.8, 0.35, 4]} />
+        <Stone color="#80715d" />
+      </mesh>
+      <mesh position={[0, 0.22, 1.25]} castShadow>
+        <boxGeometry args={[3.2, 0.44, 0.35]} />
+        <meshStandardMaterial color="#5d7752" roughness={1} />
+      </mesh>
+    </group>
+  );
+}
+
 export function MonumentBody({ kind, color }: ShapeProps) {
   switch (kind) {
     case 'theater':
@@ -639,6 +835,20 @@ export function MonumentBody({ kind, color }: ShapeProps) {
       return <Congress color={color} />;
     case 'stadium':
       return <Stadium color={color} />;
+    case 'amphitheater':
+      return <Amphitheater color={color} />;
+    case 'church':
+      return <Church color={color} />;
+    case 'market':
+      return <Market color={color} />;
+    case 'warehouse':
+      return <Warehouse color={color} />;
+    case 'townhouse':
+      return <Townhouse color={color} />;
+    case 'factory':
+      return <Factory color={color} />;
+    case 'villa':
+      return <Villa color={color} />;
     default:
       return null;
   }

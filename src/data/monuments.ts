@@ -1,6 +1,7 @@
 import type { EraId } from './eras';
 import type { Vec3 } from './geography';
 import { groundHeightAt } from './geography';
+import { HISTORIC_BUILDINGS } from './historicBuildings';
 
 export type MonumentKind =
   | 'theater'
@@ -21,7 +22,14 @@ export type MonumentKind =
   | 'skyscraper'
   | 'museum'
   | 'congress'
-  | 'stadium';
+  | 'stadium'
+  | 'amphitheater'
+  | 'church'
+  | 'market'
+  | 'warehouse'
+  | 'townhouse'
+  | 'factory'
+  | 'villa';
 
 export interface MonumentDef {
   id: string;
@@ -36,13 +44,15 @@ export interface MonumentDef {
   labelOffset?: number;
   labelDx?: number;
   labelDz?: number;
+  label?: boolean;
+  source?: string;
 }
 
 function def(m: MonumentDef): MonumentDef {
   return m;
 }
 
-export const MONUMENTS: MonumentDef[] = [
+const CORE_MONUMENTS: MonumentDef[] = [
   // ——— Lugdunum ———
   def({
     id: 'theatre-fourviere',
@@ -314,6 +324,8 @@ export const MONUMENTS: MonumentDef[] = [
     labelOffset: 3,
   }),
 ];
+
+export const MONUMENTS: MonumentDef[] = [...CORE_MONUMENTS, ...HISTORIC_BUILDINGS];
 
 export interface PositionedMonument extends MonumentDef {
   position: Vec3;

@@ -1,3 +1,5 @@
+import { HISTORICAL_SOURCES } from '../data/sources';
+
 interface GuideProps {
   open: boolean;
   onClose: () => void;
@@ -44,6 +46,24 @@ export function Guide({ open, onClose }: GuideProps) {
             <strong>Étiquettes</strong> — affichez ou masquez les noms des monuments.
           </li>
         </ul>
+        <details className="guide-sources">
+          <summary>Sources patrimoniales et limites de la reconstitution</summary>
+          <p>
+            Les édifices sont documentés par ces sources, mais leur implantation et leur
+            volumétrie restent schématiques. La trame urbaine est une interprétation
+            procédurale, pas un relevé parcellaire.
+          </p>
+          <ul>
+            {HISTORICAL_SOURCES.map((source) => (
+              <li key={source.id}>
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  {source.label}
+                </a>
+                <span> — {source.note}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
         <button className="guide-close" onClick={onClose}>
           Commencer l’exploration
         </button>
